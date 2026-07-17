@@ -1,4 +1,5 @@
 ﻿import { claimTask } from '../../api/talent';
+import { toast } from 'react-toastify';
 
 const STATUS_CLASS = {
   Open:      'status-badge-Open',
@@ -6,6 +7,7 @@ const STATUS_CLASS = {
   Submitted: 'status-badge-Submitted',
   Approved:  'status-badge-Approved',
   Rejected:  'status-badge-Rejected',
+  Completed: 'status-badge-Approved',
 };
 
 const TaskCard = ({ task, showClaimButton = false, onClaimed }) => {
@@ -13,9 +15,10 @@ const TaskCard = ({ task, showClaimButton = false, onClaimed }) => {
   const handleClaim = async () => {
     try {
       await claimTask(task._id);
+      toast.success('Task claimed');
       if (onClaimed) onClaimed();
     } catch (err) {
-      alert(err.response?.data?.message || 'Failed to claim task');
+      toast.error(err.response?.data?.message || 'Failed to claim task');
     }
   };
 

@@ -1,5 +1,6 @@
 ﻿import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { ToastContainer } from 'react-toastify';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import AdminDashboard from './pages/admin/AdminDashboard';
@@ -58,6 +59,7 @@ function App() {
           
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
+        <ToastContainer position="top-right" autoClose={3000} newestOnTop closeOnClick pauseOnHover theme="dark" />
       </BrowserRouter>
     </AuthProvider>
   );

@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import API from '../api/axios';
+import PasswordInput from '../components/PasswordInput';
+import { toast } from 'react-toastify';
 
 const Logo = () => (
   <img src="/modelsuite-talents.png" alt="ModelSuite Talents Logo" className="w-80 h-auto object-contain mx-auto block hover:scale-105 transition-transform duration-300" />
@@ -25,7 +27,7 @@ const RegisterPage = () => {
       login(data);
       data.role === 'Admin' ? navigate('/admin/dashboard') : navigate('/talent/dashboard');
     } catch (err) {
-      alert(err.response?.data?.message || 'Registration failed');
+      toast.error(err.response?.data?.message || 'Registration failed');
     }
   };
 
@@ -54,11 +56,14 @@ const RegisterPage = () => {
               value={email} onChange={(e) => setEmail(e.target.value)} required className={inputCls} />
           </div>
 
-          <div className="flex flex-col gap-2 group">
-            <label className={labelCls} htmlFor="reg-password">Password</label>
-            <input id="reg-password" type="password" placeholder="••••••••"
-              value={password} onChange={(e) => setPassword(e.target.value)} required className={inputCls} />
-          </div>
+          <PasswordInput
+            id="reg-password"
+            label="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            inputClassName={inputCls}
+            labelClassName={labelCls}
+          />
 
           <div className="flex flex-col gap-2 group">
             <label className={labelCls} htmlFor="role">Role</label>

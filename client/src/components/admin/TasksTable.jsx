@@ -1,4 +1,5 @@
 import { deleteTask } from '../../api/tasks';
+import { toast } from 'react-toastify';
 
 /* ── SVG Action Icons ── */
 const IconEdit = () => (
@@ -39,6 +40,7 @@ const STATUS_CLASS = {
   Submitted: 'status-badge-Submitted',
   Approved:  'status-badge-Approved',
   Rejected:  'status-badge-Rejected',
+  Completed: 'status-badge-Approved',
 };
 
 const TasksTable = ({ tasks, onEdit, onRefresh }) => {
@@ -46,9 +48,10 @@ const TasksTable = ({ tasks, onEdit, onRefresh }) => {
   const handleDelete = async (id) => {
     try {
       await deleteTask(id);
+      toast.success('Task deleted');
       onRefresh();
     } catch {
-      alert('Failed to delete task');
+      toast.error('Failed to delete task');
     }
   };
 

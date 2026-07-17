@@ -1,5 +1,6 @@
-﻿import { useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { createTask, fetchTalents } from '../../api/tasks';
+import { toast } from 'react-toastify';
 
 const STATUS_OPTIONS = ['Open', 'Claimed', 'Submitted', 'Approved', 'Rejected'];
 
@@ -9,12 +10,11 @@ const labelCls  = 'text-[11px] font-semibold uppercase tracking-[0.5px] text-tex
 const CreateTaskModal = ({ onClose, onCreated }) => {
   const [form, setForm] = useState({ title: '', description: '', status: 'Open', assignedTo: '', dueDate: '' });
   const [talents, setTalents] = useState([]);
-  const [loadingTalents, setLoadingTalents] = useState(false);
-  useState(() => {
-    setLoadingTalents(true);
+  const [loadingTalents, setLoadingTalents] = useState(true);
+  useEffect(() => {
     fetchTalents()
       .then(({ data }) => setTalents(data))
-      .catch(() => alert('Failed to load talents'))
+      .catch(() => toast.error('Failed to load talents'))
       .finally(() => setLoadingTalents(false));
   }, []);
 
@@ -27,7 +27,7 @@ const CreateTaskModal = ({ onClose, onCreated }) => {
       onCreated(data);
       onClose();
     } catch (err) {
-      alert(err.response?.data?.message || 'Failed to create task');
+      toast.error(err.response?.data?.message || 'Failed to create task');
     }
   };
 

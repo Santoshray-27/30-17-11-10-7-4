@@ -24,6 +24,18 @@ app.use('/api/users', userRoutes);
 app.use('/api/talent', talentRoutes);
 app.use('/api/submissions', submissionRoutes);
 
+app.use((err, req, res, next) => {
+	if (err) {
+		if (err.name === 'MulterError' || err.message === 'Only PDF and image uploads are allowed') {
+			return res.status(400).json({ message: err.message });
+		}
+
+		return res.status(500).json({ message: err.message || 'Server error' });
+	}
+
+	next();
+});
+
 // Health check
 app.get('/', (req, res) => res.send('Task Pipeline API is running...'));
 

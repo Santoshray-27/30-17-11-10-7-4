@@ -4,6 +4,7 @@ import TasksTable from '../../components/admin/TasksTable';
 import CreateTaskModal from '../../components/admin/CreateTaskModal';
 import EditTaskModal from '../../components/admin/EditTaskModal';
 import { fetchAllTasks } from '../../api/tasks';
+import { toast } from 'react-toastify';
 
 /* ── Search icon ── */
 const IconSearch = () => (
@@ -32,7 +33,7 @@ const AdminDashboard = () => {
       const { data } = await fetchAllTasks();
       setTasks(data);
     } catch {
-      alert('Failed to load tasks');
+      toast.error('Failed to load tasks');
     }
   };
 
@@ -58,7 +59,9 @@ const AdminDashboard = () => {
     const matchSearch = !search ||
       t.title?.toLowerCase().includes(search.toLowerCase()) ||
       t.assignedTo?.name?.toLowerCase().includes(search.toLowerCase());
-    const matchStatus = statusFilter === 'All' || t.status === statusFilter;
+    const matchStatus =
+      statusFilter === 'All' ||
+      (statusFilter === 'Completed' ? t.status === 'Approved' : t.status === statusFilter);
     return matchSearch && matchStatus;
   });
 
@@ -150,8 +153,7 @@ const AdminDashboard = () => {
                 <option value="Open">Open</option>
                 <option value="Claimed">Claimed</option>
                 <option value="Submitted">Submitted</option>
-                <option value="Approved">Approved</option>
-                <option value="Rejected">Rejected</option>
+                <option value="Completed">Completed</option>
               </select>
             </div>
           </div>
